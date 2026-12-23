@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>한빛타워 동호수 조회</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:"맑은 고딕",sans-serif;background:#f3efe6;margin:0;padding:24px;color:#14233f}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:#666;margin-bottom:18px}
+.in{display:flex;gap:10px;align-items:center;background:#fff;padding:16px;border-radius:12px;border:2px solid #14233f}
+input#ho{font-size:32px;width:200px;padding:8px 12px;border:2px solid #b8934a;border-radius:8px}
+button{font-size:22px;padding:10px 22px;background:#14233f;color:#fff;border:0;border-radius:8px;cursor:pointer}
+.dep{margin-top:10px;font-size:16px}.dep input{font-size:18px;width:90px;padding:4px 8px}
+#out{margin-top:18px}
+.card{background:#fff;border-radius:12px;border:2px solid #14233f;overflow:hidden;margin-bottom:14px}
+.card h2{margin:0;background:#14233f;color:#fff;padding:10px 16px;font-size:24px}
+.card.g h2{background:#b8934a}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 16px;border-top:1px solid #e5e0d3;font-size:20px}
+td:first-child{color:#555;width:42%}td:last-child{text-align:right;font-weight:bold}
+.big td:last-child{font-size:28px;color:#14233f}
+.note{background:#fff3cd;border:1px solid #e0c060;padding:10px 14px;border-radius:8px;font-size:17px;margin-bottom:14px}
+.err{background:#fde8e8;border:1px solid #e08080;padding:14px;border-radius:8px;font-size:20px}
+.how{color:#555;font-size:14px;line-height:1.7;margin-top:18px}
+</style></head><body><div class="wrap">
+<h1>한빛타워 동호수 조회</h1>
+<div class="sub">호수를 넣고 Enter를 누르세요 (예: 903, 1001, 9층 903호)</div>
+<div class="in"><input id="ho" autofocus placeholder="호수" autocomplete="off"><button onclick="go()">조회</button></div>
+<div class="dep">보증금(만원): <input id="dep" type="number" value="3000" onchange="go()"> <span style="color:#777">(견적서 기본 3,000만원)</span></div>
+<div id="out"></div>
+<div class="how">
+<b>계산 방법</b> (예전 견적서와 같아요)<br>
+· 할인 분양가 = 분양면적표 분양가 × 0.9 (10% 낮춤)<br>
+· 월세 1안 = (할인 분양가 − 보증금) × 6% ÷ 12 (만원 단위 반올림)<br>
+· 월세 2안 = 1안에서 10% 차감<br>
+· 분양면적표 기준일: 2026-10-12 (이후 변경분은 반영 안 됨)
+</div></div>
+<script>
+const D={"101": [62.59, 18.93, 121.16, 36.65, 1239200000, ""], "102": [51.36, 15.54, 99.43, 30.08, 1031700000, ""], "103": [64.82, 19.61, 125.48, 37.96, 1413600000, ""], "104": [49.2, 14.88, 95.24, 28.81, 960000000, ""], "105": [49.2, 14.88, 95.24, 28.81, 960000000, "부동산(임대완료)"], "106": [49.2, 14.88, 95.24, 28.81, 960000000, "임대완료(투썸플레이스)"], "107": [49.2, 14.88, 95.24, 28.81, 960000000, ""], "108": [59.68, 18.05, 115.54, 34.95, 1181700000, ""], "109": [49.2, 14.88, 95.24, 28.81, 960000000, "약국독점 (분양완료)"], "110": [49.2, 14.88, 95.24, 28.81, 960000000, ""], "111": [49.2, 14.88, 95.24, 28.81, 960000000, "임대완료(은이네해장국)"], "112": [61.7, 18.66, 119.43, 36.13, 1203800000, ""], "201": [62.59, 18.93, 121.16, 36.65, 490300000, ""], "202": [62.59, 18.93, 121.16, 36.65, 509200000, ""], "203": [53.54, 16.2, 103.64, 31.35, 484000000, "분양완료"], "204": [74.4, 22.51, 144.03, 43.57, 582900000, ""], "205": [98.4, 29.77, 190.49, 57.62, 770900000, ""], "206": [88.97, 26.91, 172.23, 52.1, 723800000, ""], "207": [98.4, 29.77, 190.49, 57.62, 770900000, ""], "208": [100.8, 30.49, 195.13, 59.03, 789700000, ""], "301": [104.41, 31.58, 202.12, 61.14, 755000000, "임대완료(한식당)"], "302": [88.15, 26.67, 170.64, 51.62, 531200000, ""], "303": [88.15, 26.67, 170.64, 51.62, 531200000, ""], "304": [78.72, 23.81, 152.39, 46.1, 521800000, ""], "305": [88.15, 26.67, 170.64, 51.62, 531200000, ""], "306": [90.3, 27.32, 174.81, 52.88, 544200000, "임대완료(영종고기국수집)"], "401": [117.15, 35.44, 226.78, 68.6, 706000000, ""], "402": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "403": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "404": [86.87, 26.28, 168.17, 50.87, 471200000, ""], "405": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "406": [100.8, 30.49, 195.13, 59.03, 516300000, ""], "501": [113.77, 34.42, 220.24, 66.62, 685600000, ""], "502": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "503": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "504": [86.87, 26.28, 168.17, 50.87, 471200000, ""], "505": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "506": [100.8, 30.49, 195.13, 59.03, 516300000, ""], "601": [118.47, 35.84, 229.33, 69.37, 713900000, ""], "602": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "603": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "604": [86.87, 26.28, 168.17, 50.87, 471200000, ""], "605": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "606": [100.8, 30.49, 195.13, 59.03, 516300000, ""], "701": [118.47, 35.84, 229.33, 69.37, 713900000, ""], "702": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "703": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "704": [86.87, 26.28, 168.17, 50.87, 471200000, ""], "705": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "706": [100.8, 30.49, 195.13, 59.03, 516300000, "임대완료(스카이드림음악학원)"], "801": [93.37, 28.24, 180.76, 54.68, 562700000, "임대완료(팁탑영어학원)"], "802": [88.15, 26.67, 170.64, 51.62, 478100000, ""], "803": [88.15, 26.67, 170.64, 51.62, 478100000, "임대완료(카르카수학학원)"], "804": [75.42, 22.81, 146, 44.16, 409100000, ""], "805": [98.4, 29.77, 190.49, 57.62, 504100000, "임대완료(하림태권도학원)"], "806": [100.8, 30.49, 195.13, 59.03, 516300000, ""], "901": [108.76, 32.9, 210.53, 63.69, 655400000, "신한빛종합건설"], "902": [98.4, 29.77, 190.49, 57.62, 523800000, "분양완료"], "903": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "904": [88.97, 26.91, 172.23, 52.1, 482500000, ""], "905": [98.4, 29.77, 190.49, 57.62, 523800000, ""], "906": [100.8, 30.49, 195.13, 59.03, 516300000, "임대완료(아소비)"], "1001": [108.76, 32.9, 210.53, 63.69, 720900000, ""], "1002": [98.4, 29.77, 190.49, 57.62, 583100000, ""], "1003": [98.4, 29.77, 190.49, 57.62, 583100000, ""], "1004": [88.97, 26.91, 172.23, 52.1, 536200000, ""], "1005": [98.4, 29.77, 190.49, 57.62, 583100000, ""], "1006": [100.8, 30.49, 195.13, 59.03, 577100000, ""]};
+const f=n=>Math.round(n).toLocaleString('ko-KR');
+const eok=w=>{const e=Math.floor(w/1e8),m=Math.round((w%1e8)/1e4);return ((e?e+'억 ':'')+(m?f(m)+'만원':''))||'0원'};
+const man=w=>{const v=Math.round(w/1e3)/10;return v.toLocaleString('ko-KR',{maximumFractionDigits:1})+'만원'};
+function go(){
+ const raw=document.getElementById('ho').value;
+ const m=raw.replace(/\s/g,'').match(/(\d{3,4})(?:호)?$/);
+ const out=document.getElementById('out');
+ if(!m||!D[m[1]]){out.innerHTML='<div class="err">'+(raw?'"'+raw+'" 호수를 찾지 못했어요. 101~112, 201~208, 301~306 … 1001~1006 중에 넣어 주세요.':'호수를 넣어 주세요.')+'</div>';return}
+ const k=m[1],[jm,jp,sm,sp,price,note]=D[k];
+ const dep=(+document.getElementById('dep').value||0)*1e4;
+ const sale=Math.round(price*0.9);
+ const r1=Math.round((sale-dep)*0.06/12/1e4)*1e4;
+ const r2=r1*0.9;
+ let h='';
+ if(note)h+='<div class="note">비고: '+note+(['801','802','805','806'].includes(k)?' (801+802 / 805+806은 한 임차인)':'')+'</div>';
+ h+='<div class="card"><h2>'+k+'호 · 면적</h2><table>'
+  +'<tr><td>전용면적</td><td>'+jm.toFixed(2)+'㎡ ('+jp.toFixed(2)+'평)</td></tr>'
+  +'<tr><td>분양면적</td><td>'+sm.toFixed(2)+'㎡ ('+sp.toFixed(2)+'평)</td></tr></table></div>';
+ h+='<div class="card"><h2>분양가</h2><table class="big">'
+  +'<tr><td>할인 분양가 (10%↓)</td><td>'+eok(sale)+'</td></tr>'
+  +'<tr><td style="font-size:16px">표시 분양가 (정상)</td><td style="font-size:18px;color:#777">'+eok(price)+'</td></tr></table></div>';
+ h+='<div class="card g"><h2>월세 (보증금 '+man(dep)+')</h2><table class="big">'
+  +'<tr><td>월세 1안</td><td>'+man(r1)+'</td></tr>'
+  +'<tr><td>월세 2안 (1안 −10%)</td><td>'+man(r2)+'</td></tr></table></div>';
+ out.innerHTML=h;
+}
+document.getElementById('ho').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+</script></body></html>
